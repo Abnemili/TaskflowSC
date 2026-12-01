@@ -1,5 +1,7 @@
 # TaskFlow Showcase
 
+**Live showcase:** https://taskflowsc.vercel.app
+
 A standalone, interactive showcase of [TaskFlow](https://github.com/Abnemili/ft_transcendence), the team's 42 ft_transcendence project.
 
 This repository is independent from the original application. It reuses the product's React screens, palette, fonts, illustrations and UI components, then adds a portfolio-style landing page, the supplied product gallery, and a browser-local demo adapter. No original project files, Docker services or database data are modified by this showcase.
@@ -36,6 +38,8 @@ npm run preview
 ## Deploy to Vercel
 
 Import `Abnemili/TaskflowSC` into Vercel using the Vite preset. The root is this repository, build command is `npm run build`, and output is `dist`. `vercel.json` supplies routing and response headers. No environment variables or backend secrets are required.
+
+The current deployment was published through the CLI. Automatic deployments on GitHub pushes still require connecting this repository in Vercel’s Git settings and granting the Vercel GitHub app access.
 
 For an authenticated CLI deployment:
 
