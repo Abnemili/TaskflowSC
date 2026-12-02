@@ -92,10 +92,10 @@ function Tokens({ work }) {
   if (error) return <>{head('')}<RetryPanel title="API tokens could not load" message={error} onRetry={load} /></>;
   return <>
     {head('Scoped Bearer tokens let scripts and other tools work with this workspace through the public API.')}
-    {secret && <SecretBox kicker="NEW API TOKEN" note="This is a demo token. It cannot authorize requests to the original TaskFlow service." label="API token" value={secret} copied="Token copied." />}
+    {secret && <SecretBox kicker="NEW API TOKEN" note="Copy this token now. It is shown only once, and TaskFlow stores only its hash." label="API token" value={secret} copied="Token copied." />}
     <div className="tf-dash">
       <div className="tf-dash-main">
-        <Guide pose="write" prop="pencil" title="Let a script work for you" steps={[['Create a token', 'Give it a name, the scopes it needs and an expiry.'], ['Copy it once', 'The real service stores a hash. This demo generates an illustrative token only.'], ['Send it as a Bearer token', 'Every request: Authorization: Bearer <token>. Revoke it here when you are done.']]} />
+        <Guide pose="write" prop="pencil" title="Let a script work for you" steps={[['Create a token', 'Give it a name, the scopes it needs and an expiry.'], ['Copy it once', 'TaskFlow keeps only a hash, so it can never show it again.'], ['Send it as a Bearer token', 'Every request: Authorization: Bearer <token>. Revoke it here when you are done.']]} />
         <section className="panel"><div className="panel-title"><div><span className="eyebrow">TOKENS</span><h2>{keys === null ? 'Loading…' : `${keys.length} token${keys.length === 1 ? '' : 's'}`}</h2></div></div>
           {keys === null ? <Loading>Loading tokens…</Loading> : keys.length ? <div className="tf-tokens">{keys.map(key => <TokenRow key={key.id} token={key} onRevoke={revoke} />)}</div>
             : <p className="panel-empty">No API tokens yet. Create one to connect a script or another app.</p>}</section>

@@ -19,7 +19,6 @@ export async function mountPreview() {
   await stylesheet('theme.css');
   // The signed-in app's design layer sits on top of the theme.
   await stylesheet('app.css');
-  await stylesheet('showcase.css');
   const { mountApp } = await import('./shell/mount.jsx');
   mountApp(document.getElementById('root'));
 }

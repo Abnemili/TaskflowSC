@@ -10,7 +10,16 @@ export function createDemoService(storage, now=()=>Date.now()) {
  async function handle(input,init={}) {
   const url=new URL(typeof input==='string'?input:input.url,'https://showcase.local'),path=url.pathname,method=(init.method||'GET').toUpperCase(),parts=path.split('/').filter(Boolean),isGet=method==='GET';
   let body={};if(typeof init.body==='string'){try{body=JSON.parse(init.body);}catch{return error('Invalid demo request.');}}
-  if(path==='/api/me'||path==='/api/auth/login'||path==='/api/auth/signup')return json({user:db.users[0]},path.endsWith('signup')?201:200);
+  if(path==='/api/auth/signup'){
+   if(typeof body.username!=='string'||!/^[a-zA-Z0-9_-]{3,30}$/.test(body.username))return error('Choose a valid username.');
+   // Only display fields are saved. Passwords are never retained by the demo.
+   db.users[0].username=body.username;db.users[0].email=body.email;changed();
+   return json({user:db.users[0]},201);
+  }
+  if(path==='/api/me'||path==='/api/auth/login')return json({user:db.users[0]});
+  if(path==='/api/status')return json({status:'operational',database:'available',checkedAt:stamp(),demo:true});
+  if(path==='/api/ready')return json({status:'ready',demo:true});
+  if(path==='/api/health')return json({status:'ok',service:'browser-demo',demo:true});
   if(path==='/api/auth/logout'||path==='/api/presence')return json({ok:true});
   if(path==='/api/account') {
    if(method==='DELETE'){db=seed(now());changed();return json(null,204);}
@@ -119,6 +128,15 @@ export function installDemo(){
  const safely=()=>{try{return localStorage;}catch{return null;}};const service=createDemoService(safely());
  const native=window.fetch.bind(window);window.__taskflowDemo=service;window.__demoUnhandled=[];
  window.fetch=async(input,init)=>{const u=new URL(typeof input==='string'?input:input.url,location.origin);if(u.origin===location.origin&&u.pathname.startsWith('/api/')){const response=await service.handle(input,init);if(response.status===501)window.__demoUnhandled.push(u.pathname);return response;}return native(input,init);};
- window.io=()=>service.socket();document.cookie='taskflow_known=1; Path=/; SameSite=Lax';
+ window.io=()=>service.socket();
+ const mark=()=>{document.cookie='taskflow_known=1; Path=/; SameSite=Lax';};
+ const route=location.hash.replace(/^#\/?/,'').split('/')[0];
+ // The original public and account screens stay visible. Direct app links
+ // enter the local sample workspace without adding controls to the frontend.
+ if(route&&!['home','privacy','terms','status','design'].includes(route)&&!['/login','/signup'].includes(location.pathname))mark();
+ document.addEventListener('click',event=>{
+  const link=event.target.closest?.('a[href]');
+  if(link&&/^\/api\/users\/auth\/(google|github)$/.test(link.getAttribute('href'))){event.preventDefault();mark();location.assign('/#/spaces');}
+ });
  try{if(!localStorage.getItem('taskflow_real_ws'))localStorage.setItem('taskflow_real_ws',id(100));}catch{}
 }

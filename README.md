@@ -1,28 +1,24 @@
-# TaskFlow Showcase
+# TaskFlow demo
 
-**Live showcase:** https://taskflowsc.vercel.app
+**Live:** https://taskflowsc.vercel.app
 
-A standalone, interactive showcase of [TaskFlow](https://github.com/Abnemili/ft_transcendence), the team's 42 ft_transcendence project.
+An independently deployed demonstration of [TaskFlow](https://github.com/Abnemili/ft_transcendence), the team's 42 ft_transcendence project. The original frontend is preserved: landing page, account screens, signed-in pages, navigation, mascot, fonts, layout and styles. The earlier custom showcase landing and floating demo toolbar have been removed.
 
-This repository is independent from the original application. It reuses the product's React screens, palette, fonts, illustrations and UI components, then adds a portfolio-style landing page, the supplied product gallery, and a browser-local demo adapter. No original project files, Docker services or database data are modified by this showcase.
+The original repository is read-only. This repository contains a copied frontend plus a browser-local replacement for its server connection. No original Docker services, database, secrets or environment settings are used.
 
-## Explore
+## Try it
 
-- Project story, engineering overview and team credits.
-- Five actual screenshots, with a keyboard-accessible fullscreen gallery.
-- Seeded workspace with projects, editable tasks, board/list views and calendar.
-- Personal goals, members, roles, profile, notifications and token examples.
-- Analytics calculated from the same local tasks, with date/project filters and CSV export.
-- Local chat simulation and scripted assistant examples with source details.
-- Guided tour and a reset button that restores sample content.
+- `/`: the original landing page.
+- `/signup` and `/login`: the original account forms and validation. These are simulations: use sample details, not real passwords. Nothing is sent to the original server, and passwords are never stored.
+- `/#/team`: open the seeded workspace directly without creating an account.
+- `/#/projects`, `/#/analytics`, `/#/goals`, `/#/chat`: original product screens backed by local sample data.
+- `/#/assistant`: the original assistant UI with scripted example replies and sources.
 
-## Demo boundaries
+Edits persist only in this browser. There is no live multi-user synchronization, real OAuth exchange, real API-token authorization, invitation delivery, AI inference, or infrastructure monitoring. The status response is a local demo fixture; it does not report the original application's health. The original legal and explanatory pages describe the full application, rather than a production backend running on Vercel.
 
-All changes remain in the visitor's browser storage. The demo does not connect to the original backend. Chat is not shared between visitors. Authentication, invitations, API credentials, authorization and AI responses are simulated. Illustrative tokens cannot authorize requests to a real service. Infrastructure descriptions refer to the original project's implementation; no production monitoring or database is exposed here. The privacy and about pages describe this deployment specifically.
+Clear this site's browser storage to reset sample content. For technical inspection, `window.__taskflowDemo.reset()` also restores fixtures; reload afterward. No extra controls or banners are added to the original interface.
 
-Avoid entering sensitive information in a public demo. Reset demo restores the fixtures; clearing site storage removes local edits. Storage-disabled sessions still work in memory, but changes cannot persist after reload.
-
-## Run and verify
+## Development
 
 Node.js 24 is the deployment target.
 
@@ -33,34 +29,28 @@ npm run check
 npm run preview
 ```
 
-`npm run check` runs 11 functional tests for the demo adapter and a Vite production build. Browser QA covers 26 routes at desktop and phone widths, plus gallery, editing/persistence, filters/export and tour/reset flows.
+The functional tests cover local editing, persistence, analytics filters, CSV escaping, chat acknowledgements and assistant examples. Use a production preview to verify the original landing and authentication entries as well as the app screens.
 
-## Deploy to Vercel
+## What is adapted
 
-Import `Abnemili/TaskflowSC` into Vercel using the Vite preset. The root is this repository, build command is `npm run build`, and output is `dist`. `vercel.json` supplies routing and response headers. No environment variables or backend secrets are required.
+- `src/main.jsx`: installs the local API adapter before the original bootstrap.
+- `src/demo/runtime.js`: handles browser-local requests and simulated chat.
+- `src/demo/data.js`: fictional sample data, report calculation and scripted answers.
+- `src/app/session.js`: preserves local avatar data URLs when the original app applies cache busting.
+- `vite.config.js` and `vercel.json`: standalone build, asset paths and SPA routing.
 
-The current deployment was published through the CLI. Automatic deployments on GitHub pushes still require connecting this repository in Vercel’s Git settings and granting the Vercel GitHub app access.
+All visual components and source styles are copied unchanged from the original source commit recorded in `source-provenance.json`. The five user-supplied gallery screenshots remain available under `public/gallery/`; they do not replace any original page.
 
-For an authenticated CLI deployment:
+## Deploy
+
+Vercel project: `abdelmoula/taskflowsc`. Vite build: `npm run build`; output: `dist`. No backend credentials or runtime environment variables are needed.
 
 ```sh
 npx vercel --prod
 ```
 
-## Structure
+The site is deployed through the CLI. Automatic deployment on future pushes requires granting the Vercel GitHub app access and connecting `Abnemili/TaskflowSC` in Vercel's Git settings.
 
-- `src/demo/Showcase.jsx`: showcase narrative, gallery and engineering panels.
-- `src/demo/data.js`: sample content and analytics aggregation.
-- `src/demo/runtime.js`: local API adapter and simulated chat protocol.
-- `src/demo/DemoBar.jsx`: guided tour and reset controls.
-- `src/screens`, `src/shell`, `src/app`: reused TaskFlow product UI.
-- `public/gallery`: optimized copies of the five user-supplied screenshots.
-- `public/preview`: original design system styles plus `showcase.css`.
-- `tests/demo.test.js`: demo-specific functional tests.
-- `source-provenance.json`: original source commit used for this snapshot.
+## Credits
 
-## Team and assets
-
-Abdelmoula (abnemili): product, DevOps and visual design. Mohamed (moel-mes): accounts, workspaces and public API. Amine (mel-ouaj): realtime, analytics and local RAG. Youssef (yomoumen): frontend and security.
-
-The TaskFlow mascot Brainy, frontend and screenshot gallery are reused from the team's project and supplied assets. Font license files are retained alongside the fonts.
+Abdelmoula (abnemili): product, DevOps and visual design. Mohamed (moel-mes): accounts, workspaces and public API. Amine (mel-ouaj): realtime, analytics and local RAG. Youssef (yomoumen): frontend and security. Font license files are retained alongside the copied assets.

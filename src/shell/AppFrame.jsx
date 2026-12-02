@@ -5,7 +5,6 @@ import { act, getState, useAppState } from '../app/store';
 import { publicPages } from '../public';
 import { screens } from '../screens';
 import Header from './Header';
-import DemoBar from '../demo/DemoBar';
 import Sidebar from './Sidebar';
 
 const hasSessionMarker = () => /(?:^|;\s*)taskflow_known=1/.test(document.cookie);
@@ -133,6 +132,5 @@ export default function AppFrame() {
   return <>
     <div id="app"><Page state={state} route={route} /></div>
     <Toast toast={state.toast} />
-    <DemoBar />
   </>;
 }

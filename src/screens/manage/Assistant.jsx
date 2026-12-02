@@ -45,7 +45,7 @@ function Sources({ message, busy, onAsk }) {
 }
 
 function Buddy({ busy, open }) {
-  const line = busy ? 'Preparing a scripted demo answer from the sample guide.'
+  const line = busy ? 'Reading the guides and your documents. On this computer an answer can take up to a minute.'
     : open ? 'Ask one question at a time. The numbers under my answer open the passage I used.' : 'Start a conversation, then ask me how something works here.';
   return <div className={`tf-buddy${busy ? ' busy' : ''}`} role="status"><div className="tf-buddy-art"><Brainy pose={busy ? 'think' : open ? 'point' : 'wave'} /></div><p>{line}</p></div>;
 }
@@ -133,7 +133,7 @@ function Workspace({ work }) {
   else threadBody = <><p className="panel-empty">Ask a question about TaskFlow or your workspace's documents.</p><Suggestions lead="FOR EXAMPLE" busy={busy} onAsk={suggest} /></>;
 
   return <>
-    <PageHead kicker="KNOWLEDGE" title="Ask your workspace" sub="Scripted examples of the original app’s source-cited assistant." />
+    <PageHead kicker="KNOWLEDGE" title="Ask your workspace" sub="Answers grounded in the documents and work inside this workspace." />
     <div className="assistant-grid">
       <aside className="panel" aria-label="Your questions"><div className="panel-title"><div><span className="eyebrow">CONVERSATIONS</span><h2>Your questions</h2></div></div>
         {convs === null ? <Loading>Loading…</Loading> : convs.length ? convs.map(conv => <button key={conv.id} type="button" className={`conv-row${String(conv.id) === openId ? ' active' : ''}`}
